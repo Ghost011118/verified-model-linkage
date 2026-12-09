@@ -1,0 +1,11 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'LinkageAudit.binary_difference' does not depend on any axioms
+'LinkageAudit.optimum_of_tight_dual' depends on axioms: [propext, Quot.sound]
+'LinkageAudit.regret_bound_attained' depends on axioms: [propext]
+
+192 matching graphs, 35773 feasible bijections exhaustively checked.
+Pairwise endpoints, regret, dual feasibility, and negative controls passed.
+
+3 datasets; 61440 integer risk certificates accepted without matching optimization.
+
+Two fresh complete replays produced byte-identical versions of all 13 result files.

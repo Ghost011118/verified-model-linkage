@@ -1,0 +1,2716 @@
+{
+  "seed": 20261209,
+  "models": [
+    "LR",
+    "HGB",
+    "RF",
+    "ET"
+  ],
+  "python": "3.12.3",
+  "numpy": "2.4.6",
+  "pandas": "2.2.2",
+  "scipy": "1.17.1",
+  "sklearn": "1.8.0",
+  "tasks": [
+    {
+      "name": "taxi",
+      "sha256": "08d6d71784dbaa2651fee37fc03389754194c05d72d2d19cbc2c799dea6ac09d",
+      "training": 4451,
+      "test": 1910,
+      "positive": 642,
+      "threshold": 15,
+      "blocks": 135,
+      "jitter_minutes": 10,
+      "results": [
+        {
+          "setting": "bucket",
+          "edges": 77072,
+          "ambiguous": 1887,
+          "upper": [
+            [
+              0,
+              135,
+              113,
+              110
+            ],
+            [
+              121,
+              0,
+              110,
+              117
+            ],
+            [
+              113,
+              124,
+              0,
+              19
+            ],
+            [
+              102,
+              119,
+              7,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              285,
+              185,
+              194
+            ],
+            [
+              273,
+              0,
+              184,
+              193
+            ],
+            [
+              193,
+              204,
+              0,
+              113
+            ],
+            [
+              190,
+              201,
+              101,
+              0
+            ]
+          ],
+          "paired_width_pp": 10.383944153577662,
+          "separate_width_pp": 20.209424083769633,
+          "regret_count": [
+            135,
+            121,
+            124,
+            119
+          ],
+          "chosen": "ET",
+          "oracle_errors": [
+            578,
+            577,
+            567,
+            562
+          ],
+          "nearest_errors": [
+            596,
+            591,
+            571,
+            564
+          ],
+          "windows": [
+            {
+              "n": 196,
+              "chosen": [
+                "HGB",
+                "RF",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                3,
+                2
+              ],
+              "certified_regret": [
+                7,
+                11,
+                12
+              ]
+            },
+            {
+              "n": 194,
+              "chosen": [
+                "ET",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                2,
+                2,
+                0
+              ],
+              "certified_regret": [
+                12,
+                12,
+                16
+              ]
+            },
+            {
+              "n": 103,
+              "chosen": [
+                "HGB",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                1,
+                1
+              ],
+              "certified_regret": [
+                4,
+                5,
+                5
+              ]
+            },
+            {
+              "n": 96,
+              "chosen": [
+                "ET",
+                "RF",
+                "ET"
+              ],
+              "oracle_regret": [
+                1,
+                0,
+                1
+              ],
+              "certified_regret": [
+                6,
+                7,
+                6
+              ]
+            },
+            {
+              "n": 122,
+              "chosen": [
+                "ET",
+                "LR",
+                "ET"
+              ],
+              "oracle_regret": [
+                1,
+                0,
+                1
+              ],
+              "certified_regret": [
+                7,
+                10,
+                7
+              ]
+            },
+            {
+              "n": 173,
+              "chosen": [
+                "RF",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                11,
+                11,
+                14
+              ]
+            },
+            {
+              "n": 220,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                13,
+                13,
+                13
+              ]
+            },
+            {
+              "n": 130,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                3
+              ],
+              "certified_regret": [
+                15,
+                15,
+                27
+              ]
+            },
+            {
+              "n": 145,
+              "chosen": [
+                "LR",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                2
+              ],
+              "certified_regret": [
+                4,
+                4,
+                8
+              ]
+            },
+            {
+              "n": 172,
+              "chosen": [
+                "LR",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                5,
+                0,
+                0
+              ],
+              "certified_regret": [
+                9,
+                11,
+                11
+              ]
+            },
+            {
+              "n": 202,
+              "chosen": [
+                "RF",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                16,
+                16,
+                17
+              ]
+            },
+            {
+              "n": 157,
+              "chosen": [
+                "HGB",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                2,
+                0
+              ],
+              "certified_regret": [
+                8,
+                10,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "loose",
+          "edges": 15101,
+          "ambiguous": 1737,
+          "upper": [
+            [
+              0,
+              91,
+              79,
+              84
+            ],
+            [
+              81,
+              0,
+              84,
+              97
+            ],
+            [
+              69,
+              80,
+              0,
+              13
+            ],
+            [
+              60,
+              77,
+              -3,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              189,
+              111,
+              124
+            ],
+            [
+              183,
+              0,
+              118,
+              131
+            ],
+            [
+              101,
+              114,
+              0,
+              49
+            ],
+            [
+              98,
+              111,
+              33,
+              0
+            ]
+          ],
+          "paired_width_pp": 7.085514834205934,
+          "separate_width_pp": 11.884816753926701,
+          "regret_count": [
+            91,
+            97,
+            80,
+            77
+          ],
+          "chosen": "ET",
+          "oracle_errors": [
+            578,
+            577,
+            567,
+            562
+          ],
+          "nearest_errors": [
+            596,
+            591,
+            571,
+            564
+          ],
+          "windows": [
+            {
+              "n": 196,
+              "chosen": [
+                "HGB",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                2
+              ],
+              "certified_regret": [
+                6,
+                8,
+                8
+              ]
+            },
+            {
+              "n": 194,
+              "chosen": [
+                "LR",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                2,
+                0
+              ],
+              "certified_regret": [
+                6,
+                6,
+                6
+              ]
+            },
+            {
+              "n": 103,
+              "chosen": [
+                "HGB",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                1,
+                1
+              ],
+              "certified_regret": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "n": 96,
+              "chosen": [
+                "RF",
+                "RF",
+                "ET"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "n": 122,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "n": 173,
+              "chosen": [
+                "RF",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                7,
+                7,
+                12
+              ]
+            },
+            {
+              "n": 220,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                8,
+                8,
+                8
+              ]
+            },
+            {
+              "n": 130,
+              "chosen": [
+                "HGB",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                3,
+                3
+              ],
+              "certified_regret": [
+                13,
+                17,
+                17
+              ]
+            },
+            {
+              "n": 145,
+              "chosen": [
+                "ET",
+                "ET",
+                "HGB"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                2
+              ],
+              "certified_regret": [
+                3,
+                3,
+                6
+              ]
+            },
+            {
+              "n": 172,
+              "chosen": [
+                "LR",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                5,
+                0,
+                0
+              ],
+              "certified_regret": [
+                6,
+                9,
+                9
+              ]
+            },
+            {
+              "n": 202,
+              "chosen": [
+                "LR",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                1,
+                1
+              ],
+              "certified_regret": [
+                13,
+                14,
+                16
+              ]
+            },
+            {
+              "n": 157,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "tight",
+          "edges": 6500,
+          "ambiguous": 1526,
+          "upper": [
+            [
+              0,
+              53,
+              65,
+              70
+            ],
+            [
+              61,
+              0,
+              72,
+              83
+            ],
+            [
+              41,
+              38,
+              0,
+              11
+            ],
+            [
+              32,
+              35,
+              -3,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              111,
+              73,
+              84
+            ],
+            [
+              121,
+              0,
+              82,
+              93
+            ],
+            [
+              49,
+              48,
+              0,
+              21
+            ],
+            [
+              46,
+              45,
+              7,
+              0
+            ]
+          ],
+          "paired_width_pp": 4.869109947643979,
+          "separate_width_pp": 6.806282722513089,
+          "regret_count": [
+            70,
+            83,
+            41,
+            35
+          ],
+          "chosen": "ET",
+          "oracle_errors": [
+            578,
+            577,
+            567,
+            562
+          ],
+          "nearest_errors": [
+            592,
+            587,
+            569,
+            562
+          ],
+          "windows": [
+            {
+              "n": 196,
+              "chosen": [
+                "LR",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                2,
+                0,
+                2
+              ],
+              "certified_regret": [
+                6,
+                6,
+                6
+              ]
+            },
+            {
+              "n": 194,
+              "chosen": [
+                "ET",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                2,
+                2,
+                0
+              ],
+              "certified_regret": [
+                4,
+                4,
+                6
+              ]
+            },
+            {
+              "n": 103,
+              "chosen": [
+                "HGB",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                1,
+                1
+              ],
+              "certified_regret": [
+                2,
+                3,
+                3
+              ]
+            },
+            {
+              "n": 96,
+              "chosen": [
+                "RF",
+                "RF",
+                "ET"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "n": 122,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "n": 173,
+              "chosen": [
+                "RF",
+                "RF",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                5,
+                5,
+                9
+              ]
+            },
+            {
+              "n": 220,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                1
+              ],
+              "certified_regret": [
+                6,
+                6,
+                6
+              ]
+            },
+            {
+              "n": 130,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                3
+              ],
+              "certified_regret": [
+                7,
+                7,
+                7
+              ]
+            },
+            {
+              "n": 145,
+              "chosen": [
+                "ET",
+                "ET",
+                "HGB"
+              ],
+              "oracle_regret": [
+                1,
+                1,
+                2
+              ],
+              "certified_regret": [
+                3,
+                3,
+                4
+              ]
+            },
+            {
+              "n": 172,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "n": 202,
+              "chosen": [
+                "LR",
+                "LR",
+                "ET"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                1
+              ],
+              "certified_regret": [
+                3,
+                3,
+                5
+              ]
+            },
+            {
+              "n": 157,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                2,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bike",
+      "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+      "training": 12165,
+      "test": 5214,
+      "positive": 2459,
+      "threshold": 234.0,
+      "blocks": 871,
+      "jitter_minutes": 60,
+      "results": [
+        {
+          "setting": "bucket",
+          "edges": 31246,
+          "ambiguous": 5213,
+          "upper": [
+            [
+              0,
+              1079,
+              852,
+              820
+            ],
+            [
+              723,
+              0,
+              159,
+              333
+            ],
+            [
+              838,
+              385,
+              0,
+              348
+            ],
+            [
+              622,
+              411,
+              194,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              1349,
+              1072,
+              1056
+            ],
+            [
+              975,
+              0,
+              1421,
+              1405
+            ],
+            [
+              1060,
+              1783,
+              0,
+              1490
+            ],
+            [
+              862,
+              1585,
+              1308,
+              0
+            ]
+          ],
+          "paired_width_pp": 21.621276051655798,
+          "separate_width_pp": 49.11775987725355,
+          "regret_count": [
+            1079,
+            723,
+            838,
+            622
+          ],
+          "chosen": "ET",
+          "oracle_errors": [
+            1354,
+            439,
+            718,
+            736
+          ],
+          "nearest_errors": [
+            1356,
+            533,
+            794,
+            776
+          ],
+          "windows": [
+            {
+              "n": 436,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                7,
+                84,
+                0
+              ],
+              "certified_regret": [
+                31,
+                98,
+                52
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                5,
+                83,
+                0
+              ],
+              "certified_regret": [
+                44,
+                91,
+                45
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                97,
+                0
+              ],
+              "certified_regret": [
+                35,
+                103,
+                35
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                73,
+                0
+              ],
+              "certified_regret": [
+                47,
+                83,
+                47
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                58,
+                0
+              ],
+              "certified_regret": [
+                72,
+                90,
+                72
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                71,
+                0
+              ],
+              "certified_regret": [
+                75,
+                89,
+                75
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                53,
+                53,
+                53
+              ]
+            },
+            {
+              "n": 432,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                65,
+                65,
+                65
+              ]
+            },
+            {
+              "n": 426,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                57,
+                85,
+                0
+              ],
+              "certified_regret": [
+                64,
+                101,
+                71
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "RF",
+                "ET",
+                "HGB"
+              ],
+              "oracle_regret": [
+                21,
+                37,
+                0
+              ],
+              "certified_regret": [
+                30,
+                41,
+                51
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "RF",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                64,
+                0,
+                0
+              ],
+              "certified_regret": [
+                85,
+                97,
+                97
+              ]
+            },
+            {
+              "n": 430,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                3,
+                3,
+                3
+              ],
+              "certified_regret": [
+                15,
+                15,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "loose",
+          "edges": 23534,
+          "ambiguous": 5213,
+          "upper": [
+            [
+              0,
+              993,
+              744,
+              732
+            ],
+            [
+              563,
+              0,
+              133,
+              309
+            ],
+            [
+              620,
+              377,
+              0,
+              334
+            ],
+            [
+              432,
+              403,
+              176,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              1231,
+              952,
+              934
+            ],
+            [
+              737,
+              0,
+              1223,
+              1205
+            ],
+            [
+              770,
+              1535,
+              0,
+              1238
+            ],
+            [
+              600,
+              1365,
+              1086,
+              0
+            ]
+          ],
+          "paired_width_pp": 18.59097302135277,
+          "separate_width_pp": 41.158419639432296,
+          "regret_count": [
+            993,
+            563,
+            620,
+            432
+          ],
+          "chosen": "ET",
+          "oracle_errors": [
+            1354,
+            439,
+            718,
+            736
+          ],
+          "nearest_errors": [
+            1356,
+            533,
+            794,
+            776
+          ],
+          "windows": [
+            {
+              "n": 436,
+              "chosen": [
+                "ET",
+                "ET",
+                "HGB"
+              ],
+              "oracle_regret": [
+                7,
+                7,
+                0
+              ],
+              "certified_regret": [
+                27,
+                27,
+                44
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                5,
+                83,
+                0
+              ],
+              "certified_regret": [
+                30,
+                89,
+                37
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                17,
+                17,
+                17
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                11,
+                73,
+                0
+              ],
+              "certified_regret": [
+                34,
+                77,
+                39
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "ET",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                15,
+                58,
+                0
+              ],
+              "certified_regret": [
+                63,
+                72,
+                64
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "LR",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                71,
+                0
+              ],
+              "certified_regret": [
+                63,
+                77,
+                63
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                35,
+                35,
+                35
+              ]
+            },
+            {
+              "n": 432,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                39,
+                39,
+                39
+              ]
+            },
+            {
+              "n": 426,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                55,
+                55,
+                55
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "RF",
+                "ET",
+                "HGB"
+              ],
+              "oracle_regret": [
+                21,
+                37,
+                0
+              ],
+              "certified_regret": [
+                29,
+                41,
+                47
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "RF",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                64,
+                0,
+                0
+              ],
+              "certified_regret": [
+                73,
+                79,
+                79
+              ]
+            },
+            {
+              "n": 430,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                3,
+                3,
+                3
+              ],
+              "certified_regret": [
+                9,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "tight",
+          "edges": 9653,
+          "ambiguous": 3512,
+          "upper": [
+            [
+              0,
+              925,
+              648,
+              632
+            ],
+            [
+              -713,
+              0,
+              -215,
+              -181
+            ],
+            [
+              -480,
+              295,
+              0,
+              60
+            ],
+            [
+              -516,
+              309,
+              40,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              935,
+              658,
+              638
+            ],
+            [
+              -703,
+              0,
+              -79,
+              -99
+            ],
+            [
+              -470,
+              431,
+              0,
+              134
+            ],
+            [
+              -510,
+              391,
+              114,
+              0
+            ]
+          ],
+          "paired_width_pp": 2.5700038358266206,
+          "separate_width_pp": 4.602991944764097,
+          "regret_count": [
+            925,
+            0,
+            295,
+            309
+          ],
+          "chosen": "HGB",
+          "oracle_errors": [
+            1354,
+            439,
+            718,
+            736
+          ],
+          "nearest_errors": [
+            1356,
+            533,
+            794,
+            776
+          ],
+          "windows": [
+            {
+              "n": 436,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "n": 438,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 432,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 426,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 431,
+              "chosen": [
+                "HGB",
+                "HGB",
+                "HGB"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 430,
+              "chosen": [
+                "ET",
+                "ET",
+                "ET"
+              ],
+              "oracle_regret": [
+                3,
+                3,
+                3
+              ],
+              "certified_regret": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "energy",
+      "sha256": "c09ff92f29def472e71856b191894f0529793e12adc09690f0f1dd6ae8b19175",
+      "training": 1433,
+      "test": 615,
+      "positive": 140,
+      "threshold": 100.0,
+      "blocks": 18,
+      "jitter_minutes": 10,
+      "results": [
+        {
+          "setting": "bucket",
+          "edges": 21581,
+          "ambiguous": 615,
+          "upper": [
+            [
+              0,
+              8,
+              6,
+              -16
+            ],
+            [
+              74,
+              0,
+              38,
+              36
+            ],
+            [
+              120,
+              94,
+              0,
+              80
+            ],
+            [
+              60,
+              48,
+              38,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              32,
+              22,
+              -16
+            ],
+            [
+              96,
+              0,
+              74,
+              36
+            ],
+            [
+              140,
+              128,
+              0,
+              80
+            ],
+            [
+              60,
+              48,
+              38,
+              0
+            ]
+          ],
+          "paired_width_pp": 15.880758807588078,
+          "separate_width_pp": 20.0,
+          "regret_count": [
+            8,
+            74,
+            120,
+            60
+          ],
+          "chosen": "LR",
+          "oracle_errors": [
+            133,
+            165,
+            179,
+            175
+          ],
+          "nearest_errors": [
+            133,
+            165,
+            177,
+            175
+          ],
+          "windows": [
+            {
+              "n": 49,
+              "chosen": [
+                "RF",
+                "ET",
+                "LR"
+              ],
+              "oracle_regret": [
+                3,
+                11,
+                0
+              ],
+              "certified_regret": [
+                9,
+                19,
+                13
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                19,
+                19,
+                19
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "RF"
+              ],
+              "oracle_regret": [
+                4,
+                4,
+                0
+              ],
+              "certified_regret": [
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                12,
+                12,
+                12
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 26,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "loose",
+          "edges": 3598,
+          "ambiguous": 615,
+          "upper": [
+            [
+              0,
+              -24,
+              -42,
+              -42
+            ],
+            [
+              54,
+              0,
+              2,
+              4
+            ],
+            [
+              66,
+              30,
+              0,
+              14
+            ],
+            [
+              52,
+              20,
+              0,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              -22,
+              -42,
+              -42
+            ],
+            [
+              56,
+              0,
+              4,
+              4
+            ],
+            [
+              66,
+              34,
+              0,
+              14
+            ],
+            [
+              52,
+              20,
+              0,
+              0
+            ]
+          ],
+          "paired_width_pp": 3.631436314363143,
+          "separate_width_pp": 3.902439024390244,
+          "regret_count": [
+            0,
+            54,
+            66,
+            52
+          ],
+          "chosen": "LR",
+          "oracle_errors": [
+            133,
+            165,
+            179,
+            175
+          ],
+          "nearest_errors": [
+            133,
+            165,
+            177,
+            175
+          ],
+          "windows": [
+            {
+              "n": 49,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 26,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "setting": "tight",
+          "edges": 1284,
+          "ambiguous": 467,
+          "upper": [
+            [
+              0,
+              -32,
+              -44,
+              -42
+            ],
+            [
+              32,
+              0,
+              -12,
+              -10
+            ],
+            [
+              46,
+              14,
+              0,
+              4
+            ],
+            [
+              42,
+              10,
+              -2,
+              0
+            ]
+          ],
+          "separate": [
+            [
+              0,
+              -32,
+              -44,
+              -42
+            ],
+            [
+              32,
+              0,
+              -12,
+              -10
+            ],
+            [
+              46,
+              14,
+              0,
+              4
+            ],
+            [
+              42,
+              10,
+              -2,
+              0
+            ]
+          ],
+          "paired_width_pp": 0.16260162601626016,
+          "separate_width_pp": 0.16260162601626016,
+          "regret_count": [
+            0,
+            32,
+            46,
+            42
+          ],
+          "chosen": "LR",
+          "oracle_errors": [
+            133,
+            165,
+            179,
+            175
+          ],
+          "nearest_errors": [
+            133,
+            165,
+            177,
+            175
+          ],
+          "windows": [
+            {
+              "n": 49,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 72,
+              "chosen": [
+                "RF",
+                "RF",
+                "RF"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 36,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "n": 26,
+              "chosen": [
+                "LR",
+                "LR",
+                "LR"
+              ],
+              "oracle_regret": [
+                0,
+                0,
+                0
+              ],
+              "certified_regret": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
