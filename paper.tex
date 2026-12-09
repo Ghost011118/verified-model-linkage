@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}
+\linespread{1.15}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\newtheorem{theorem}{定理}
+\hypersetup{pdftitle={结果日志无法唯一对齐时的可验证模型选择}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 结果日志无法唯一对齐时的可验证模型选择\par}
+\vspace{0.4em}
+{\large 基于成对匹配锐界和最坏遗憾的离线评估\par}
+\end{center}
+
+\begin{abstract}
+离线模型评估通常需要连接预测日志和结果日志。任务标识损坏或粒度过粗时，多种一对一连接都可能符合记录。任意选取一次连接可改变对候选模型的排序。本文用允许连接的二分图描述不确定性，计算每对候选在同一连接下错误率差的精确范围。通过交换两个有限集合上的最大化，得到任一模型相对于事后最优候选的最坏遗憾，并由此精确选择最小最坏遗憾的模型。每个端点提供可行连接和整数对偶势，允许独立验算。Lean~4 检查了配对损失代数、最优性见证和遗憾取界。三个公开时间记录任务中，我们保留正确配对，在副本上模拟有界日志时差。根据该时差限制连接后，相对仅使用粗分桶，六对候选的平均误差差区间分别缩窄 53.1\%、88.1\% 和 99.0\%。所有真实配对下的对照值均被相应区间覆盖。这些结果刻画的是三组已知日志退化条件下的评估可靠性。
+\end{abstract}
+\noindent\textbf{关键词}\quad 记录连接，模型评估，部分识别，最小最大遗憾，Lean~4
+
+\section{研究问题}
+
+设两个候选模型分别把两条记录预测为 \((0,1)\) 和 \((1,0)\)。结果表中正负标签各有一条，但没有唯一记录编号。如果真实标签按 \((0,1)\) 对应，则第一个模型全对。按 \((1,0)\) 对应，则第二个模型全对。两个连接都符合已留存的信息时，离线系统无法依据其中一个连接可靠地宣布赢家。实际业务还常有旧模型与多个新模型，结果日志包含可用时间或粗粒度批次，使某些配对成立、另一些配对不可能。
+
+连接误差对回归等下游统计任务的影响已有研究 \cite{lahiri,sadinle}。Bai 等用期望 F 分数为二分记录连接求一个点估计 \cite{fscore}。统计匹配领域也使用最优传输 \cite{matching}，最小最大遗憾属于既有决策准则 \cite{manski}。本文的对象是同一组已冻结的分类器，以及配对缺失下有限审核批次的模型选择。方法把连接图、误差差的精确端点以及最优性见证一起交付。它不需要在允许连接之间指定概率，估计范围随元数据约束而变化。
+
+\section{定义与成对锐界}
+
+同一批次有 \(n>0\) 条预测记录和 \(n\) 条结果记录。预测记录 \(i\) 含 \(m\) 个冻结模型的二元预测 \(p_{ij}\)，结果记录 \(q\) 含二元标签 \(y_q\)。连接图的边集 \(E\) 由双方共有的批次键、时间约束或其他可靠元数据确定。令 \(\Pi\) 为所有仅使用 \(E\) 中边的双射 \(\pi\)，其中 \(\pi(i)\) 是与预测记录 \(i\) 配对的结果记录。要求 \(\Pi\ne\varnothing\)，并在解释实际批次时明确假设真实配对属于 \(\Pi\)。
+
+在连接 \(\pi\) 下，模型 \(j\) 的平均错误率为
+\[
+       L_j(\pi)=\frac{1}{n}\sum_i \mathbf 1[p_{ij}\ne y_{\pi(i)}].
+\]
+比较模型 \(j,k\) 时，两侧采用同一 \(\pi\)。对二元标签，令 \(s_i=p_{ij}-p_{ik}\)，其中 \(s_i\in\{-1,0,1\}\)，则差值可写成
+\[
+      n(L_j(\pi)-L_k(\pi))=\sum_i s_i(1-2y_{\pi(i)}).
+\]
+当两个模型预测相同时，\(s_i=0\)。该记录的未知标签不会影响这对模型的差值。
+
+\begin{theorem}[成对误差差的锐界]
+令 \(U_{jk}=\max_{\pi\in\Pi}n(L_j(\pi)-L_k(\pi))\)。则最窄闭区间为
+\[
+       [\, -U_{kj}/n,\ U_{jk}/n\,].
+\]
+每个端点可通过边代价为 \(s_i(1-2y_q)\) 的一个线性指派问题求出。若图按批次键分为没有跨边的子图，则端点等于子图端点之和再除以 \(n\)。
+\end{theorem}
+\begin{proof}
+连接是一个使用允许边的完美匹配。每条匹配边的代价和正好给出误差差的分子。有限非空匹配集保证极值取到，颠倒比较方向使成本变号。若子图之间没有跨边，任何全局匹配的各子图限制均为局部匹配，任取一组局部匹配也可合并为全局匹配。因此局部极值可以分别取到并相加。
+\end{proof}
+
+假定某一桶内部完全可互换，且其中有 \(P\) 个正标签。若把正标签分给一组 \(P\) 个预测行 \(A\)，误差差计数为 \(\sum_i s_i-2\sum_{i\in A}s_i\)。最大值选最小的 \(P\) 个 \(s_i\)，最小值选最大的 \(P\) 个。交换一个被选的较大值和未选的较小值，所选总和不会增大。由于 \(s_i\) 只有三种取值，统计三类数量即可计算端点。若需提供具体连接，可以把正标签与选中的行逐个配对、负标签与其余行配对。本文以此校验通用指派方法的粗桶情形。
+
+作为比较，分别取两个模型的错误率上下界再作差，所得上界为 \(\max_\pi L_j(\pi)-\min_\pi L_k(\pi)\)。两个极值可能要求互不相同的连接。在相同图上，成对上界始终不大于这个分别上界。元数据收紧导致 \(\Pi\) 缩小时，任何成对上界及误差差区间宽度也不会增加。
+
+\section{最坏遗憾与可验算的证书}
+
+\begin{theorem}[最小最大遗憾可以成对计算]
+采用模型 \(j\) 时，在未知连接下相对该连接中最优候选的最坏额外错误率为
+\[
+      \rho_j=\max_{\pi\in\Pi}
+            \big(L_j(\pi)-\min_k L_k(\pi)\big)
+            = \frac{1}{n}\max_k U_{jk}.
+\]
+选择 \(\rho_j\) 最小的模型即可达到最小最大遗憾。若 \(\rho_j=0\)，模型 \(j\) 在任何允许连接中都与最优候选持平或更好。
+\end{theorem}
+\begin{proof}
+对固定连接，把减去最小损失改写为最大化 \(L_j(\pi)-L_k(\pi)\)。两个最大化的取值集合均有限且非空，可以交换：对每个 \((\pi,k)\)，差值至多为最大的成对上界。达到该上界的某个比较对象与它的极端匹配同时给出反向不等式。比较集合包含 \(j\) 本身，因此 \(\rho_j\ge 0\)。
+\end{proof}
+
+证明只需要某个比较对象有真实可取到的极端连接，各对候选的极端匹配可以不同。若应用要求一个候选在最大允许误差内优于现行模型，可用该候选相对现行模型的 \(U_{jk}/n\) 单独判定。
+
+对最小化形式，设边整数代价为 \(c_{iq}\)。输出一个允许匹配 \(\hat\pi\) 和整数势 \(u_i,v_q\)，要求对每条允许边 \(u_i+v_q\le c_{iq}\)，并且
+\[
+      \sum_i c_{i,\hat\pi(i)}=\sum_i u_i+\sum_q v_q.
+\]
+任意允许匹配的成本不小于右侧，因为每个左、右顶点都出现一次。给定达到该值的匹配即可确认最优。最大化端点通过最小化负成本获得。
+
+实现先求一个候选匹配，再在右顶点上解差分约束
+\(v_q-v_{\hat\pi(i)}\le c_{iq}-c_{i,\hat\pi(i)}\)，最后取
+\(u_i=c_{i,\hat\pi(i)}-v_{\hat\pi(i)}\)。所有不等式和目标相等性都用整数重新验算。当不存在允许的完美匹配时停止出证书。图有完美匹配也不能证明真实记录的匹配没有被错误的元数据排除，这一前提需要系统日志定义或独立核查来支持。
+
+\section{公开数据实验}
+
+\paragraph{任务和模型。}
+出租车任务在公开的纽约出租车记录子样本中预测行程时长是否至少 15 分钟，仅使用上车时刻、上车地点、乘客数和车辆类别等已知字段 \cite{taxi}。实验保留时长 1 至 180 分钟的 6\,361 条记录。共享单车任务用 UCI Bike Sharing 的小时数据预测高需求 \cite{bike}。能耗任务使用 UCI Appliances Energy Prediction 最早的 2\,048 条连续记录 \cite{energy}，以环境传感器预测高耗能。后两项的标签阈值取训练段目标值的第 75 百分位，测试段固定沿用。按时间切分，每项约前 70\% 训练、后 30\% 测试。逻辑回归、直方图梯度提升、随机森林、极端随机树均只在训练段拟合，审核时冻结。
+
+\paragraph{日志退化和比较基线。}
+两张日志保留同一 6 小时批次键，出租车还保留上车行政区作为分桶字段。预测日志保留事件时间。结果日志以固定种子给事件时间叠加独立整数时差，再打乱桶内记录。即使扰动后的时间越过桶边界，双方仍保留原始桶键。出租车、共享单车、能耗的模拟时差半径分别为 10、60、10 分钟。匹配器只能使用共享的桶键和已扰动的时间，可用约束分为桶内全连、允许三倍时差、允许实际注入的时差三种。原始行编号只用于检验真实配对和计算对照损失。分别取界与成对取界使用同一图。单点基线选择使匹配边的总时间距离最小的一对一连接。各数据按有序批次固定划分为 12 段，比较该点连接和稳健选择在原始配对下的实际误差。
+
+\section{结果}
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+任务 & 测试条数 & 全连 & 宽容差 & 紧容差 & 紧容差分别界 & 宽度下降 \\
+\midrule
+出租车 & 1910 & 10.384 & 7.086 & 4.869 & 6.806 & 53.1\% \\
+共享单车 & 5214 & 21.621 & 18.591 & 2.570 & 4.603 & 88.1\% \\
+能耗 & 615 & 15.881 & 3.631 & 0.163 & 0.163 & 99.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 区间宽度单位为百分点，按四个模型的六个无序比较取平均。下降比例为紧容差相对于全连。各图包含同一真实配对，紧容差下仍有 1\,526、3\,512 和 467 条预测记录拥有多个允许的结果邻居。能耗的紧容差为 10 分钟，和该数据的采样间隔相近。局部允许的边仍需共同满足全局一对一限制。
+
+在三个紧容差图上，按最坏遗憾分别选出极端随机树、直方图梯度提升和逻辑回归。最坏额外错误数分别为 35、0、0，出租车 35 条约占测试批次的 1.83\%。后两个零值表示在对应实验的全部允许连接下，无需知道真实连接也能认定所选模型属于最优候选。三项全批次中，最小总时间距离基线也选到了原始配对下的最优模型。在紧容差的出租车 12 段中，该基线选出的模型在原始配对下有 9 段严格劣于该段最优候选，稳健规则有 5 段。单车两者各有 1 段，能耗两者均为 0。稳健规则控制的是允许连接下的最坏损失，在某段的实际连接下仍可能选不到该段最优模型。
+
+小规模独立穷举覆盖 192 个图及 35\,773 个允许连接，验证精确端点和遗憾公式，并检查无完美匹配、非最优匹配和篡改势三类负例。Lean~4.24.0 检查了二元损失恒等式、在顶点势列表为排列时的最优性证明，以及在每对上界都可取到时的最坏遗憾结论。Python 负责建立图、求解和导出。整数验证器不重新求解匹配，逐一核对了 61\,440 个分桶风险目标和 3\,072 个时间配对证书。
+
+\section{使用条件和局限}
+
+方法可作为离线模型对比的审核步骤。输入需要一个可信的允许连接图，并保证每条预测与每条结果可按一对一方式匹配。若标签真的缺失、存在重复结果，或事件与结果间本来是多对一关系，应先把这些机制加入模型。强行选择过小的时间容差，即使仍可求出完美匹配，也会使结果对真实配对失去保证。图中含有实际不可能的边时，结果保守，补充可信字段可让范围更有信息量。
+
+实验以真实时间与目标变量为基础模拟记录错位。三项结果未估计真实部署中标识丢失的频率，也未证明未来批次的准确率。特别是能耗只覆盖源文件开头约两周，不能代表整个采样季节。精确证书的存储和核验开销随允许边及比较数增长，数据量更大时可按可靠批次键分解，在完全分桶处用计数式先计算端点。
+
+\section*{复现}
+复现包包含版本、固定随机种子、能耗数据子集、两份外部数据来源和哈希、脱离求解器可验算的整数证书、验证输出和源码。运行 \texttt{lean Linkage.lean}、\texttt{python check.py}、\texttt{python verify.py results} 可检查核心定理、枚举和已发布证据。按说明运行 \texttt{python benchmark.py} 可从数据重训并重新生成证书。
+
+\begin{thebibliography}{9}
+\bibitem{lahiri}
+Partha Lahiri and Michael D. Larsen.
+Regression Analysis With Linked Data.
+\textit{Journal of the American Statistical Association}, 2005.
+\href{https://doi.org/10.1198/016214504000001277}{DOI: 10.1198/016214504000001277}.
+
+\bibitem{sadinle}
+Mauricio Sadinle.
+Bayesian Propagation of Record Linkage Uncertainty into Population Size Estimation of Human Rights Violations.
+\href{https://arxiv.org/abs/1812.09590}{arXiv:1812.09590}.
+
+\bibitem{fscore}
+Eric A. Bai, Olivier Binette, and Jerome P. Reiter.
+Optimal F-score Matching for Bipartite Record Linkage.
+\textit{Statistics and Computing}, 2025.
+\href{https://doi.org/10.1007/s11222-025-10701-y}{DOI: 10.1007/s11222-025-10701-y}.
+
+\bibitem{matching}
+Raphaël Jauslin and Yves Tillé.
+An Efficient Approach for Statistical Matching of Survey Data Through Calibration, Optimal Transport and Balanced Sampling.
+\textit{Journal of Statistical Planning and Inference}, 2023.
+\href{https://doi.org/10.1016/j.jspi.2022.12.003}{DOI: 10.1016/j.jspi.2022.12.003}.
+
+\bibitem{manski}
+Charles F. Manski.
+Adaptive Minimax-Regret Treatment Choice, With Application to Drug Approval.
+\href{https://www.nber.org/papers/w13312}{NBER Working Paper 13312}, 2007.
+
+\bibitem{taxi}
+Seaborn example data, \texttt{taxis.csv}.
+\href{https://github.com/mwaskom/seaborn-data/blob/master/taxis.csv}{Source snapshot repository}.
+
+\bibitem{bike}
+UCI Machine Learning Repository. Bike Sharing.
+\href{https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset}{Dataset 275}.
+
+\bibitem{energy}
+Luis M. Candanedo. Appliances Energy Prediction. UCI Machine Learning Repository.
+\href{https://doi.org/10.24432/C5VC8G}{DOI: 10.24432/C5VC8G}.
+\end{thebibliography}
+\end{document}
